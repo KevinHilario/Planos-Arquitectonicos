@@ -1,0 +1,10 @@
+# Archivos de entorno y secretos
+.env
+
+# Dependencias de Node
+node_modules
+
+# Logs y archivos de compilación
+npm-debug.log*
+dist/
+build/

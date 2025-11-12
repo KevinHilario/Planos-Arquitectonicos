@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta name="google-signin-client_id" content="1047943488595-9qrvap76msqmisp4tqou4mnhosd6craa.apps.googleusercontent.com">
+  <script src="https://apis.google.com/js/platform.js" async defer></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Arquitec — Planos Arquitectónicos de Calidad</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    /* Nueva Paleta: Verde Oscuro (#1b5e20), Verde Claro (#81c784), Blanco/Gris Claro */
+    body { background-color: #f0f4f7; } /* Fondo muy ligero */
+    
+    /* Navbar (Verde Oscuro) */
+    .navbar {
+        background-color: #1b5e20 !important; 
+    }
+    .navbar-brand .logo-light {
+        color: white;
+    }
+    .navbar-brand .logo-dark {
+        color: #81c784; /* Verde Claro */
+    }
+    .btn-outline-light {
+        color: white;
+        border-color: #81c784;
+    }
+    .btn-outline-light:hover {
+        background-color: #81c784;
+        color: #1b5e20;
+    }
+    
+    /* Estilos del Banner Mejorado */
+    header {
+      background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco semi-transparente para resaltar texto */
+      color: #1b5e20; /* Texto en Verde Oscuro */
+      text-align: center;
+      padding: 80px 20px;
+      position: relative;
+      border-bottom: 2px solid #81c784;
+    }
+    header h1 {
+      font-weight: 800;
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      color: #1b5e20; /* Asegurar el color del título */
+    }
+    header p { font-size: 1.5rem; font-weight: 300; }
+    /* IMAGEN DE FONDO DEL BANNER */
+    header img.banner {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1; /* Mover la imagen al fondo */
+    }
+
+    /* Estilos de las Tarjetas de Planos */
+    .plans { padding-top: 40px; padding-bottom: 40px; }
+    .plan-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(27, 94, 32, 0.15); /* Sombra con toque verde oscuro */
+    }
+    .plan-card img.card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+    .plan-card .card-body {
+      background-color: #ffffff;
+    }
+
+    /* Estilos de la Nueva Sección de Información */
+    .info-section {
+      background-color: #e8f5e9; /* Verde muy claro */
+      padding: 60px 0;
+      border-top: 1px solid #81c784;
+    }
+    .info-card {
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      background-color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .text-primary-new {
+        color: #1b5e20 !important; /* Verde Oscuro para texto primario */
+    }
+
+    /* Footer (Verde Oscuro) */
+    footer {
+      background-color: #1b5e20;
+      color: #c8e6c9; /* Texto claro */
+      padding: 40px 0 20px 0;
+    }
+    footer a { color: #c8e6c9; text-decoration: none; }
+    footer a:hover { color: white; }
+    
+    /* Botones (Ajuste de paleta de colores) */
+    .btn-primary, .bg-primary {
+        background-color: #1b5e20 !important; 
+        border-color: #1b5e20 !important;
+    }
+    .btn-warning, #cartButton {
+        background-color: #81c784 !important; /* Verde Claro para acciones destacadas */
+        border-color: #81c784 !important;
+        color: #1b5e20 !important; /* Texto oscuro para contraste */
+    }
+    .btn-success {
+        background-color: #4caf50 !important; /* Dejar un verde funcional para éxito */
+        border-color: #4caf50 !important;
+    }
+
+    /* Estilos del Chatbot (Ajustados a la nueva paleta) */
+    #chatbot {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 400px; 
+      max-height: 600px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.15); /* Sombra verde */
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+    }
+    #chatBody {
+      height: 450px; 
+      overflow-y: auto;
+      padding: 10px;
+      background: #fafafa;
+      font-size: 0.9rem; 
+    }
+    .chat-ai-reply {
+      background-color: #e8f5e9; /* Verde AI */
+      border: 1px solid #c8e6c9;
+    }
+    .chat-message > div {
+        margin-bottom: 8px;
+    }
+    .plan-card-chat {
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      margin-top: 10px;
+      overflow: hidden;
+      background: white;
+    }
+    .chat-pay-controls {
+        padding: 10px;
+        border-top: 1px dashed #c8e6c9;
+        margin-top: 8px;
+        background-color: #f1f8e9; /* Fondo muy claro para controles */
+    }
+    #cartButton {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #cartBadge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="#">
+        <span style="color:white;">Arqui</span><span class="logo-dark">tec</span> 🏗️
+      </a>
+      <div class="d-flex g-signin2" data-onsuccess="onSignIn" data-width="120" data-height="30" data-longtitle="true">
+        <button class="btn btn-outline-light" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+            <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+          </svg>
+          Iniciar Sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  
+
+  <header class="mb-5">
+    <img src="imgs/banner.jpg" alt="Arquitec Banner" class="banner"/> 
+    
+    <h1>Planos Arquitectónicos Profesionales</h1>
+    <p>Diseños listos para construir. Calidad, Innovación y Precios Inigualables.</p>
+    <a href="#plans" class="btn btn-warning btn-lg mt-3 shadow-sm">Explorar Catálogo</a>
+  </header>
+
+  <div class="container plans">
+    <h2 class="text-center mb-5 fw-bold text-primary-new" id="plans">Catálogo Destacado</h2>
+    <div class="row row-cols-1 row-cols-md-4 g-4" id="plansContainer">
+      </div>
+  </div>
+
+  <section class="info-section">
+    <div class="container">
+      <h2 class="text-center mb-5 fw-bold text-primary-new">Nuestros Servicios y Garantías</h2>
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <div class="info-card">
+            <h3 class="fs-2 text-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-shield-check" viewBox="0 0 16 16">
+                <path d="M5.338 1.41l-.8-.8A1.5 1.5 0 0 0 4 0H2a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 2 15h12a1.5 1.5 0 0 0 1.5-1.5V6a.5.5 0 0 0-1 0v7.5a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V1.5A.5.5 0 0 1 2 1h2.338z"/>
+                <path d="M11.854 8.354a.5.5 0 0 0-.708-.708L9 10.293 8.354 9.646a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0z"/>
+              </svg>
+            </h3>
+            <h4 class="mb-3 text-primary-new">Planos 100% Verificados</h4>
+            <p class="text-muted small">Todos nuestros diseños han sido revisados por arquitectos colegiados y cumplen con normativas de construcción estándar.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-card">
+            <h3 class="fs-2 text-warning">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-wallet2" viewBox="0 0 16 16">
+                <path d="M12.13 4H16v10a.5.5 0 0 1-.5.5H.5A.5.5 0 0 1 0 14V4h3.871l.666-2.583A.5.5 0 0 1 5 1h6a.5.5 0 0 1 .463.327L12.13 4zM1.5 5v8.5a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V5z"/>
+              </svg>
+            </h3>
+            <h4 class="mb-3 text-primary-new">Pago Fácil y Seguro</h4>
+            <p class="text-muted small">Aceptamos Tarjetas (Stripe), Yape (Culqi) y Criptomonedas (CoinGate). Tu transacción está protegida.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-card">
+            <h3 class="fs-2 text-danger">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-headset" viewBox="0 0 16 16">
+                <path d="M8 1a5 5 0 0 0-5 5v4h1V6a4 4 0 0 1 8 0v4h1V6a5 5 0 0 0-5-5"/>
+                <path d="M13.5 10a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 1 .5-.5z"/>
+              </svg>
+            </h3>
+            <h4 class="mb-3 text-primary-new">Asistencia 24/7</h4>
+            <p class="text-muted small">Usa nuestro Chatbot IA para recomendaciones y consultas rápidas, o contacta a soporte técnico.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <h5>Arquitec 🏗️</h5>
+          <p class="small">Soluciones de diseño listas para construir.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5>Enlaces Rápidos</h5>
+          <ul class="list-unstyled">
+            <li><a href="#plans">Catálogo</a></li>
+            <li><a href="#">Términos y Condiciones</a></li>
+            <li><a href="#">Política de Privacidad</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5>Contacto</h5>
+          <ul class="list-unstyled small">
+            <li>Email: contacto@arquitec.com</li>
+            <li>Teléfono: +51 987 654 321</li>
+            <li>Dirección: Av. Principal 123, Lima, Perú</li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center pt-3 border-top border-secondary-subtle">
+        <p class="small mb-0">© 2025 Arquitec. Todos los derechos reservados.</p>
+      </div>
+      <div id="login-status" class="small ms-2"></div>
+  <button onclick="signOut()" class="btn btn-sm btn-outline-secondary ms-2">Cerrar Sesión</button>
+    </div>
+  </footer>
+
+
+  <button id="cartButton" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#cartModal">
+    🛒
+    <span id="cartBadge" class="badge rounded-pill bg-danger">0</span>
+  </button>
+
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartModalLabel">Mi Carrito de Compras</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul id="cartList" class="list-group mb-3">
+            </ul>
+          <p class="text-end fw-bold">Total: <span id="cartTotal">$0.00</span></p>
+
+          <h6 class="mt-4">Método de Pago para el Carrito:</h6>
+          <select id="checkoutMethod" class="form-select mb-3">
+            <option value="card">Tarjeta (Stripe Sandbox) 💳</option>
+            <option value="yape">Yape (Culqi Sandbox) 🇵🇪</option>
+            <option value="crypto">Cripto (CoinGate Sandbox) 🪙</option>
+          </select>
+          <button id="checkoutButton" class="btn btn-success w-100">Pagar Carrito</button>
+          <div id="checkoutResult" class="mt-2 small text-muted"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+  // NUEVO: Estado del carrito
+  let cart = [];
+
+  // Catálogo unificado con el servidor (8 Planos)
+  const PLANS = [
+    { id:1, title:'Casa Familiar Moderna', desc:'3 dormitorios, 2 baños, 120m², estilo minimalista.', price: 250.00, img:'imgs/plano-1.jpg', planId:1 },
+    { id:2, title:'Dúplex Urbano', desc:'2 niveles, cochera, 180m², diseño eficiente para ciudad.', price: 400.00, img:'imgs/plano-2.jpg', planId:2 },
+    { id:3, title:'Local Comercial + Oficina', desc:'300m² con distribución moderna, ideal para PYMES.', price: 800.00, img:'imgs/plano-3.jpg', planId:3 },
+    { id:4, title:'Vivienda Colonial Amplia', desc:'Diseño clásico o tradicional con columnas y jardín central.', price: 380.00, img:'imgs/plano-4.jpg', planId:4 },
+    { id:5, title:'Loft Industrial Minimalista', desc:'Un solo ambiente abierto (tipo loft), techos altos y acabados industriales.', price: 190.00, img:'imgs/plano-5.jpg', planId:5 },
+    { id:6, title:'Edificio de Apartamentos (5 Pisos)', desc:'Plano completo para un edificio de 5 plantas, 2 departamentos por piso.', price: 1500.00, img:'imgs/plano-6.jpg', planId:6 },
+    { id:7, title:'Cabaña Rústica de Madera', desc:'Diseño de cabaña de 1 piso con terraza, perfecto para zonas rurales o turísticas.', price: 220.00, img:'imgs/plano-7.jpg', planId:7 },
+    { id:8, title:'Centro de Distribución (Galpón)', desc:'Plano de galpón de estructura metálica, con área de oficinas administrativas.', price: 950.00, img:'imgs/plano-8.jpg', planId:8 }
+  ];
+
+  // index.html - Agregar esta función dentro de la etiqueta <script>
+
+// index.html - AGREGAR ESTA FUNCIÓN DENTRO DE LA ETIQUETA <script>
+
+// index.html - REEMPLAZAR la función processPayment
+
+async function processPayment() {
+    // 1. Obtener el método de pago seleccionado del <select>
+    const method = document.getElementById('checkoutMethod').value; 
+    
+    const cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (cartItems.length === 0) {
+        alert("El carrito está vacío. Agregue un plano antes de pagar.");
+        return;
+    }
+
+    // --- CÁLCULO DEL TOTAL Y RESUMEN DEL PEDIDO ---
+    let totalPrecio = 0;
+    const itemsSummary = [];
+    
+    // Necesitamos PLANS_CATALOG para obtener los precios
+    // (Asumiendo que PLANS_CATALOG se cargó al inicio del script)
+    
+    cartItems.forEach(item => {
+        const plan = PLANS_CATALOG.find(p => p.id === item.planId); 
+        if (plan) {
+            const itemTotal = plan.precio * item.quantity;
+            totalPrecio += itemTotal;
+            itemsSummary.push(`${item.quantity}x ${plan.nombre}`);
+        }
+    });
+
+    if (totalPrecio === 0) {
+        alert("Error: El total del carrito es cero. No se puede procesar el pago.");
+        return;
+    }
+
+    const title = "Compra de Planos: " + itemsSummary.join(', ');
+    const price = totalPrecio; // ¡PRECIO TOTAL CORREGIDO!
+
+    // 2. Feedback visual
+    const button = document.getElementById('checkoutButton');
+    const resultEl = document.getElementById('checkoutResult');
+    button.disabled = true;
+    resultEl.innerHTML = `<div class="spinner-border spinner-border-sm me-2" role="status"></div>Iniciando pago de $${price.toFixed(2)} con **${method}**...`;
+
+    // 3. Lógica para Yape (Desactivada)
+    if (method === 'yape') {
+        resultEl.innerHTML = '⚠️ Yape (Culqi): El flujo QR no está disponible. Pruebe con Tarjeta o Cripto.';
+        button.disabled = false;
+        return; 
+    }
+    
+    // 4. Flujo Stripe ('card') y CoinGate ('crypto')
+    try {
+        const res = await fetch('/create-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                title: title, 
+                price: price, // Usamos el totalPrecio
+                method: method,
+                // Usamos el ID del primer ítem solo para el seguimiento interno si el servidor lo requiere
+                planId: cartItems[0].planId 
+            })
+        });
+        const j = await res.json();
+
+        if (j.ok && j.checkoutUrl) {
+            // Limpiamos el carrito al pagar
+            localStorage.removeItem('cart'); 
+            renderCart();
+            window.location.href = j.checkoutUrl;
+        } else {
+            resultEl.innerHTML = `Error: ${j.error || 'Respuesta inválida del servidor.'}`;
+            alert(`Error al crear la orden: ${j.error || 'Respuesta inválida.'}`);
+        }
+
+    } catch (e) {
+        resultEl.innerHTML = 'Error de conexión al servidor.';
+        alert("Error de conexión al servidor al procesar el pago.");
+    } finally {
+        button.disabled = false;
+    }
+}
+
+// index.html - AGREGAR esta nueva función
+function removeFromCart(planId) {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    
+    // Filtramos el carrito para excluir el plan con el ID dado
+    const newCart = cart.filter(item => item.planId !== planId);
+    
+    localStorage.setItem('cart', JSON.stringify(newCart));
+    renderCart(); // Volver a renderizar para actualizar la lista
+}
+
+  // Función para agregar al carrito
+  function addToCart(plan, quantity = 1) {
+    const existing = cart.find(item => item.planId === plan.planId);
+    if (existing) {
+      existing.quantity += quantity;
+    } else {
+      cart.push({ ...plan, quantity });
+    }
+    updateCartDisplay();
+    const badge = document.getElementById('cartBadge');
+    badge.classList.add('bg-success');
+    setTimeout(() => { badge.classList.remove('bg-success'); }, 500);
+    alert(`"${plan.title}" añadido al carrito!`);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  // index.html - AGREGAR o REEMPLAZAR esta función dentro del <script>
+
+// index.html - REEMPLAZAR la función renderCart
+
+function renderCart() {
+    const cartList = document.getElementById('cartList');
+    const cartTotalEl = document.getElementById('cartTotal');
+    let total = 0;
+
+    // 1. Leer el carrito de localStorage
+    const cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+    cartList.innerHTML = '';
+
+    if (cartItems.length === 0) {
+        cartList.innerHTML = '<li class="list-group-item text-muted">El carrito está vacío.</li>';
+        document.getElementById('checkoutButton').disabled = true;
+    } else {
+        document.getElementById('checkoutButton').disabled = false;
+        
+        // 2. Recorrer y mostrar los ítems
+        cartItems.forEach(item => {
+            const plan = PLANS_CATALOG.find(p => p.id === item.planId);
+            if (plan) {
+                const itemTotal = plan.precio * item.quantity;
+                total += itemTotal;
+                
+                const listItem = document.createElement('li');
+                listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+                // HTML con el botón de eliminar
+                listItem.innerHTML = `
+                    <div>
+                        <span class="fw-bold">${plan.nombre}</span> 
+                        <span class="badge bg-secondary">${item.quantity} ud.</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="me-3 fw-bold">$${itemTotal.toFixed(2)}</span>
+                        <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${plan.id})">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </div>
+                `;
+                cartList.appendChild(listItem);
+            }
+        });
+    }
+
+    // 3. Actualizar el total
+    cartTotalEl.textContent = `$${total.toFixed(2)}`;
+    
+    // Asegúrate de que los íconos de Bootstrap (bi-trash) se carguen
+    // Asegúrate de tener la librería de iconos de Bootstrap en tu <head> si no la tienes:
+    // <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}
+
+// Asegúrate de llamar a renderCart al cargar la página y al abrir el modal (si usas un listener para el modal)
+document.addEventListener('DOMContentLoaded', renderCart); // O donde inicialices tu JS
+// Si usas Bootstrap, también puedes llamar a renderCart cada vez que se muestre el modal:
+document.getElementById('cartModal').addEventListener('show.bs.modal', renderCart);
+
+  // Función para remover del carrito
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartDisplay();
+  }
+  
+  // FUNCIÓN: VACIAR EL CARRITO 
+  function clearCart() {
+    cart = [];
+    updateCartDisplay();
+  }
+
+  // Función para actualizar el display del carrito
+  function updateCartDisplay() {
+    const list = document.getElementById('cartList');
+    const totalEl = document.getElementById('cartTotal');
+    const badge = document.getElementById('cartBadge');
+    
+    list.innerHTML = '';
+    let total = 0;
+    let totalItems = 0;
+
+    if (cart.length === 0) {
+      list.innerHTML = '<li class="list-group-item text-center text-muted">El carrito está vacío.</li>';
+    } else {
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        totalItems += item.quantity;
+        
+        list.innerHTML += `
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              ${item.title} 
+              <span class="badge bg-secondary rounded-pill">${item.quantity}</span>
+            </div>
+            <span class="text-primary-new fw-bold">$${itemTotal.toFixed(2)}</span>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${index})">X</button>
+          </li>
+        `;
+      });
+    }
+
+    totalEl.textContent = `$${total.toFixed(2)}`;
+    badge.textContent = totalItems;
+    document.getElementById('checkoutButton').disabled = totalItems === 0;
+  }
+
+
+
+  // Función para realizar el checkout (usa el endpoint /create-checkout)
+  async function checkoutCart() {
+    if (cart.length === 0) return alert('El carrito está vacío.');
+
+    const method = document.getElementById('checkoutMethod').value;
+    const checkoutBtn = document.getElementById('checkoutButton');
+    const resultEl = document.getElementById('checkoutResult');
+
+    checkoutBtn.disabled = true;
+    resultEl.textContent = 'Procesando pago... 🔄';
+    
+    try {
+        // Llamada al endpoint /create-checkout
+        const res = await fetch('/create-checkout', { 
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ cartItems: cart, method }) 
+        });
+
+        // Manejo mejorado del error (si el servidor responde con un código de error)
+        if (!res.ok) {
+            let errorMessage = `Error ${res.status}: El servidor no pudo procesar la solicitud.`;
+            try {
+                // Intenta leer el JSON de error
+                const errorData = await res.json();
+                errorMessage = errorData.error || errorMessage;
+            } catch (e) {
+                console.error("Error al parsear la respuesta del servidor:", e);
+            }
+            checkoutBtn.disabled = false;
+            // resultEl.textContent = `Error: ${errorMessage} 😔`;
+            return;
+        }
+
+        // Si la respuesta es exitosa
+        const data = await res.json();
+        
+        checkoutBtn.disabled = false;
+        resultEl.textContent = '';
+        
+        if(data.ok){
+          clearCart(); 
+          const modal = bootstrap.Modal.getInstance(document.getElementById('cartModal'));
+          modal.hide();
+
+          if(method === 'crypto' && data.checkoutUrl){
+              resultEl.innerHTML = `Orden #${data.order_id} creada. Redirigiendo a CoinGate.`;
+              window.open(data.checkoutUrl, '_blank');
+          } else if(method === 'card' && data.checkoutUrl){
+              resultEl.innerHTML = `Orden creada. Redirigiendo a Stripe.`;
+              window.open(data.checkoutUrl, '_blank');
+          } else if(method === 'yape' && data.checkoutUrl){
+              alert(`¡Orden Culqi (Yape) creada! Total: $${data.order_amount.toFixed(2)}. \n\nPara completar la prueba, usa el Nro. de Celular: ${data.yape_test_number} y CUALQUIER código de 6 dígitos. \n\nA continuación, serás redirigido a la página de éxito simulada.`);
+              window.open(data.checkoutUrl, '_blank');
+          }
+        } else {
+            resultEl.textContent = data.error || 'Error al procesar el pago. Inténtalo de nuevo. 😔';
+        }
+    } catch (networkError) {
+        checkoutBtn.disabled = false;
+        resultEl.textContent = 'Error de red. Asegúrate de que tu servidor esté corriendo en localhost:3000. 🔌';
+        console.error("Network Error:", networkError);
+    }
+  }
+
+
+  // --- FUNCIÓN: RENDER PLANS ---
+  function renderPlans(){
+    const container = document.getElementById('plansContainer'); 
+    container.innerHTML = '';
+    PLANS.forEach(p=>{
+      const col = document.createElement('div');
+      col.className = 'col'; 
+      col.innerHTML = `
+        <div class="card plan-card h-100 shadow-sm">
+          <img src="${p.img}" class="card-img-top" alt="${p.title}">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title fw-bold">${p.title}</h5>
+            <p class="card-text small text-muted">${p.desc}</p>
+            <p class="fw-bold text-primary-new mb-2 mt-auto fs-4">$${p.price.toFixed(2)}</p>
+            <div class="mt-auto">
+              <p class="small fw-semibold mb-1">Compra Directa:</p>
+              <select class="form-select mb-2 method">
+                <option value="card">Tarjeta (Stripe) 💳</option>
+                <option value="yape">Yape (Culqi Sandbox) 🇵🇪</option>
+                <option value="crypto">Cripto (CoinGate Sandbox) 🪙</option>
+              </select>
+              <button class="btn btn-primary w-100 buy mb-3">Comprar Plano</button>
+              
+              <p class="small fw-semibold mb-1 border-top pt-2">O Añadir al Carrito:</p>
+              <button class="btn btn-warning w-100 add-to-cart">🛒 Añadir al Carrito</button>
+              <div class="mt-2 small text-muted payresult"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      const buyBtn = col.querySelector('.buy');
+      const addToCartBtn = col.querySelector('.add-to-cart');
+      const methodSel = col.querySelector('.method');
+      const payResult = col.querySelector('.payresult');
+
+      // 1. Listener para la COMPRA DIRECTA (usa /create-order)
+      buyBtn.addEventListener('click', async ()=>{
+        payResult.innerHTML = 'Creando orden... 🔄';
+        buyBtn.disabled = true;
+        const method = methodSel.value;
+        
+        try {
+            const res = await fetch('/create-order', { 
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({ planId: p.planId, title: p.title, price: p.price, method }) 
+            });
+
+            if (!res.ok) {
+                let errorMessage = `Error ${res.status}: Fallo del servidor.`;
+                try {
+                    const errorData = await res.json();
+                    errorMessage = errorData.error || errorMessage;
+                } catch (e) {}
+                buyBtn.disabled = false;
+                payResult.innerHTML = `Error: ${errorMessage} 😔`;
+                return;
+            }
+
+            const data = await res.json();
+            buyBtn.disabled = false;
+            payResult.innerHTML = '';
+
+
+            if(data.ok){
+                if(method === 'crypto' && data.checkoutUrl){
+                    payResult.innerHTML = `Orden creada. <a href="${data.checkoutUrl}" target="_blank" class="text-success fw-bold">Click aquí para pagar en CoinGate.</a>`;
+                    window.open(data.checkoutUrl, '_blank');
+                    localStorage.setItem('last_order', data.order_id);
+                } else if(method === 'card' && data.checkoutUrl){
+                    payResult.innerHTML = `Orden creada. <a href="${data.checkoutUrl}" target="_blank" class="text-success fw-bold">Click aquí para pagar con tarjeta.</a>`;
+                    window.open(data.checkoutUrl, '_blank');
+                } else if(method === 'yape' && data.checkoutUrl){
+                    const message = `Orden Culqi <b>${data.culqi_order_id}</b> creada. 
+                                    <br>Nro. Celular de prueba: <b>${data.yape_test_number}</b>`;
+                    
+                    payResult.innerHTML = `
+                        <div class="text-start mt-2 border rounded p-2 bg-warning-subtle">
+                            <p class="mb-1 text-danger fw-bold">Modo de Prueba Culqi (Yape):</p>
+                            <p class="mb-1 small">${message}</p>
+                            <a href="${data.checkoutUrl}" target="_blank" class="btn btn-sm btn-info w-100 mt-2">Simular Pago Completado</a>
+                        </div>`;
+                }
+            } else {
+                payResult.textContent = data.error || 'Error al crear la orden. Inténtalo de nuevo. 😔';
+            }
+        } catch (networkError) {
+            buyBtn.disabled = false;
+            payResult.textContent = 'Error de red. Asegúrate de que tu servidor esté corriendo. 🔌';
+            console.error("Network Error:", networkError);
+        }
+      });
+
+      // 2. Listener para AÑADIR AL CARRITO
+      addToCartBtn.addEventListener('click', () => {
+          addToCart(p, 1);
+      });
+
+      container.appendChild(col);
+    });
+  }
+
+  renderPlans();
+  updateCartDisplay(); 
+
+  // Listener para el botón de Pagar Carrito
+  document.getElementById('checkoutButton').addEventListener('click', checkoutCart);
+
+
+
+
+
+  // index.html - Agregar dentro del <script>
+
+const GOOGLE_CLIENT_ID = "TU_CLIENT_ID_DE_GOOGLE.apps.googleusercontent.com"; // Repite tu ID aquí
+
+function onSignIn(googleUser) {
+    // Obtener el token de ID de Google
+    const id_token = googleUser.getAuthResponse().id_token;
+    
+    // 1. Mostrar estado de carga
+    console.log("Token de Google obtenido. Enviando al servidor para verificación...");
+    document.getElementById('login-status').innerHTML = '<span class="text-info">Verificando sesión...</span>';
+
+    // 2. Enviar el token al backend
+    fetch('/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: id_token })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.ok) {
+            // 3. Éxito: Mostrar información del usuario y actualizar UI
+            console.log("✅ Inicio de sesión exitoso.", data.user);
+            
+            // Guardar el nombre/email si es necesario
+            localStorage.setItem('userEmail', data.user.email); 
+            
+            // Ocultar botón de Login, mostrar mensaje de bienvenida
+            document.querySelector('.g-signin2').style.display = 'none'; 
+            document.getElementById('login-status').innerHTML = 
+                `<span class="text-success fw-bold">¡Hola, ${data.user.name.split(' ')[0]}!</span>`;
+
+            // Opcional: Cerrar el modal de chat o recargar la página si el login es crítico
+            
+        } else {
+            // Error en la verificación del token en el servidor
+            console.error("❌ Error en la verificación del servidor:", data.error);
+            document.getElementById('login-status').innerHTML = 
+                `<span class="text-danger">Error al iniciar sesión.</span>`;
+            signOut(); // Cerrar sesión de Google si la verificación falla
+        }
+    })
+    .catch(error => {
+        console.error('Error de conexión con el servidor:', error);
+        document.getElementById('login-status').innerHTML = 
+                `<span class="text-danger">Error de red.</span>`;
+    });
+}
+
+function signOut() {
+    const auth2 = gapi.auth2.getAuthInstance();
+    if (auth2) {
+        auth2.signOut().then(() => {
+            console.log('Usuario desconectado.');
+            localStorage.removeItem('userEmail');
+            document.querySelector('.g-signin2').style.display = 'block'; 
+            document.getElementById('login-status').innerHTML = '';
+        });
+    }
+}
+
+
+  // Verificar si hay una compra completada (existente)
+(async ()=>{
+  const last = localStorage.getItem('last_order');
+  if(last){
+    const r = await fetch('/order-status/' + last);
+    const j = await r.json();
+    if(j.ok && j.paid){
+      alert('✅ Tu último pago de criptomonedas fue confirmado. Gracias por tu compra.');
+      localStorage.removeItem('last_order');
+    }
+  }
+})();
+  </script>
+  
+<div id="chatbot" class="card shadow position-fixed" 
+     style="bottom:20px; right:20px; display:none; flex-direction:column;">
+  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+    <span>Arquitec AI 🏗️</span>
+    <button id="closeChat" class="btn btn-light btn-sm">✖</button>
+  </div>
+  <div id="chatBody" class="card-body overflow-auto" style="background:#f9f9f9;">
+    <div class="text-muted small mb-2">👋 ¡Hola! Soy el asistente de Arquitec. ¿Qué tipo de plano estás buscando?</div>
+  </div>
+  <div class="card-footer">
+    <div class="input-group">
+      <input id="chatInput" class="form-control" placeholder="Escribe tu mensaje..." />
+      <button id="sendChat" class="btn btn-primary">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<button id="openChat" class="btn btn-primary position-fixed" 
+        style="bottom:20px; right:20px; border-radius:50%; width:60px; height:60px; font-size:24px; z-index:1000;">
+💬
+</button>
+
+<script>
+// VARIABLES Y HANDLERS DEL CHAT
+const chatBox = document.getElementById("chatbot");
+const openChat = document.getElementById("openChat");
+const closeChat = document.getElementById("closeChat");
+const chatBody = document.getElementById("chatBody");
+const chatInput = document.getElementById("chatInput");
+const sendChat = document.getElementById("sendChat");
+
+openChat.onclick = () => { chatBox.style.display = "flex"; openChat.style.display = "none"; };
+closeChat.onclick = () => { chatBox.style.display = "none"; openChat.style.display = "block"; };
+
+let PLANS_CATALOG = [];
+
+async function fetchPlans() {
+  try {
+    const res = await fetch('/api/plans');
+    PLANS_CATALOG = await res.json();
+  } catch(e) {
+    PLANS_CATALOG = PLANS.map(p => ({
+        id: p.planId,
+        nombre: p.title,
+        descripcion: p.desc,
+        precio: p.price,
+        img_url: p.img,
+        estilo: "variado", tamano: "variable" 
+    }));
+  }
+}
+fetchPlans();
+
+// Función para renderizar una tarjeta de producto dentro del chat
+function renderPlanCard(plan) {
+    const fullPlan = PLANS.find(p => p.planId === plan.id);
+    const imgSrc = fullPlan ? fullPlan.img : plan.img_url;
+
+    const cardHtml = `
+        <div class="plan-card-chat bg-white shadow-sm mb-3">
+            <img src="${imgSrc}" class="img-fluid rounded-top" alt="${plan.nombre}" style="max-height: 150px; object-fit: cover; width: 100%;">
+            <div class="p-2">
+                <h6 class="mb-1">🏠 ${plan.nombre}</h6>
+                <p class="small mb-1 text-muted">${plan.descripcion}</p>
+                <p class="fw-bold text-primary-new mb-1">$${plan.precio.toFixed(2)}</p>
+            </div>
+        </div>
+    `;
+    return cardHtml;
+}
+
+// Función para renderizar los controles de compra (solo Añadir al Carrito en el chat)
+function renderPlanBuyControls(plan) {
+    const prefix = `chat-buy-${plan.id}`; 
+    return `
+        <div class="chat-pay-controls text-center">
+            <p class="small mb-2 fw-semibold">¿Deseas adquirir <b>${plan.nombre}</b>?</p>
+            <button class="btn btn-warning w-100 add-to-cart-chat" data-plan-id="${plan.id}" id="${prefix}-buy">🛒 Añadir al Carrito</button>
+            <button class="btn btn-sm btn-outline-secondary w-100 mt-2" data-bs-toggle="modal" data-bs-target="#cartModal">Ver Carrito</button>
+            <div class="mt-2 small text-muted payresult" id="${prefix}-result"></div>
+        </div>
+    `;
+}
+
+// Función que maneja la lógica de compra desde el chat (Añadir al Carrito)
+async function handleChatBuy(buyBtn, plan) {
+    const fullPlan = PLANS.find(p => p.planId === plan.id);
+    if (!fullPlan) {
+        alert("Error: No se encontró la información del plano.");
+        return;
+    }
+
+    addToCart(fullPlan, 1); 
+    
+    const resultEl = document.getElementById(`chat-buy-${plan.id}-result`);
+    if(resultEl) {
+        resultEl.innerHTML = '<span class="text-success">¡Añadido al carrito!</span>';
+    }
+    
+    const cartModal = new bootstrap.Modal(document.getElementById('cartModal'));
+    cartModal.show();
+}
+
+
+async function sendMessage(){
+  const msg = chatInput.value.trim();
+  if(!msg) return;
+  
+  chatBody.innerHTML += `<div class="text-end"><div class="p-2 bg-primary text-white rounded mb-2 d-inline-block small">${msg}</div></div>`;
+  chatInput.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  const loadingId = `loading-${Date.now()}`;
+  chatBody.innerHTML += `<div id="${loadingId}"><div class="p-2 bg-light border rounded mb-2 d-inline-block small">Arquitec AI está escribiendo...</div></div>`;
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+
+  const r = await fetch("/chat", { method:"POST", headers:{'Content-Type':'application/json'}, body:JSON.stringify({ message: msg })});
+  const data = await r.json();
+
+  document.getElementById(loadingId)?.remove();
+
+  let reply = data.reply || "Error de respuesta";
+  let planRecommendation = null;
+  
+  for (const plan of PLANS_CATALOG) {
+    if (reply.toLowerCase().includes(plan.nombre.toLowerCase())) {
+      planRecommendation = plan;
+      break;
+    }
+  }
+
+  let finalHtmlReply = `<div class="p-2 bg-light border rounded mb-2 chat-ai-reply small">${reply}</div>`;
+  let controlsHtml = '';
+
+  if (planRecommendation) {
+    finalHtmlReply += renderPlanCard(planRecommendation);
+    controlsHtml = renderPlanBuyControls(planRecommendation);
+    
+    const jsonActionRegex = /\{"accion":"comprar".*?\}/s;
+    reply = reply.replace(jsonActionRegex, '').trim();
+  }
+  
+  const messageContainerId = `msg-${Date.now()}`;
+  chatBody.innerHTML += `
+    <div id="${messageContainerId}" class="chat-message">
+        <div>
+            ${finalHtmlReply}
+            ${controlsHtml} 
+        </div>
+    </div>
+  `;
+  chatBody.scrollTop = chatBody.scrollHeight;
+  
+  if(planRecommendation){
+    const buyBtn = document.querySelector(`#${messageContainerId} #${CSS.escape(`chat-buy-${planRecommendation.id}-buy`)}`);
+    if(buyBtn){
+        buyBtn.addEventListener('click', () => handleChatBuy(buyBtn, planRecommendation));
+    }
+    
+    const replyEl = document.querySelector(`#${messageContainerId} .chat-ai-reply`);
+    if(replyEl) {
+        replyEl.innerHTML = reply;
+    }
+  }
+}
+
+sendChat.onclick = sendMessage;
+chatInput.addEventListener("keypress", e => { if(e.key==="Enter") sendMessage(); });
+
+// index.html - AGREGAR ESTO AL FINAL DE LA ETIQUETA <script>
+
+document.addEventListener('DOMContentLoaded', function() {
+    const checkoutButton = document.getElementById('checkoutButton');
+    // Asociar la función de pago al botón de "Pagar Carrito"
+    if (checkoutButton) {
+        checkoutButton.addEventListener('click', processPayment);
+    }
+});
+</script>
+
+</body>
+</html>

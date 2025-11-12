@@ -1,0 +1,25 @@
+{
+  "type": "module",
+  "name": "arquitec",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "body-parser": "^2.2.0",
+    "culqi": "^0.0.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "google-auth-library": "^10.5.0",
+    "mercadopago": "^2.10.0",
+    "node-fetch": "^3.3.2",
+    "stripe": "^19.2.0"
+  }
+}
